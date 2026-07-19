@@ -1,0 +1,460 @@
+/* src/App.css */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #f5f5f7;
+  color: #333;
+}
+body.dark .app {
+  background-color: #1d1d1d;
+  color: #f5f5f7;
+}
+.main-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+* {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* src/components/Header.css */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e5e7;
+  gap: 24px;
+}
+body.dark .header {
+  background-color: #2a2a2a;
+  border-bottom-color: #404040;
+}
+.header-left {
+  display: flex;
+  align-items: center;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.logo-text {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+body.dark .logo-text {
+  color: #f5f5f7;
+}
+.header-center {
+  flex: 1;
+  max-width: 400px;
+}
+.search-container {
+  display: flex;
+  align-items: center;
+  background-color: #f5f5f7;
+  border-radius: 8px;
+  padding: 8px 12px;
+  gap: 8px;
+}
+body.dark .search-container {
+  background-color: #404040;
+}
+.search-icon {
+  width: 20px;
+  height: 20px;
+  fill: #999;
+  flex-shrink: 0;
+}
+.search-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 14px;
+  color: #333;
+  font-family: inherit;
+}
+body.dark .search-input {
+  color: #f5f5f7;
+}
+.search-input::placeholder {
+  color: #999;
+}
+body.dark .search-input::placeholder {
+  color: #888;
+}
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.theme-toggle {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+.theme-toggle:hover {
+  background-color: #f5f5f7;
+}
+body.dark .theme-toggle:hover {
+  background-color: #404040;
+}
+
+/* src/components/Sidebar.css */
+.sidebar {
+  width: 200px;
+  background-color: #f5f5f7;
+  border-right: 1px solid #e5e5e7;
+  overflow-y: auto;
+  padding: 16px 0;
+}
+body.dark .sidebar {
+  background-color: #2a2a2a;
+  border-right-color: #404040;
+}
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 8px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #333;
+  text-align: left;
+  transition: background-color 0.2s;
+  font-family: inherit;
+  width: 100%;
+}
+body.dark .nav-item {
+  color: #f5f5f7;
+}
+.nav-item:hover {
+  background-color: #e5e5e7;
+}
+body.dark .nav-item:hover {
+  background-color: #404040;
+}
+.nav-item.active {
+  background-color: #007aff;
+  color: white;
+  font-weight: 600;
+}
+body.dark .nav-item.active {
+  background-color: #0a84ff;
+  color: white;
+}
+.nav-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.nav-label {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sidebar::-webkit-scrollbar {
+  width: 8px;
+}
+.sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar::-webkit-scrollbar-thumb {
+  background: #d0d0d0;
+  border-radius: 4px;
+}
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: #b0b0b0;
+}
+body.dark .sidebar::-webkit-scrollbar-thumb {
+  background: #505050;
+}
+body.dark .sidebar::-webkit-scrollbar-thumb:hover {
+  background: #707070;
+}
+
+/* src/components/HelpContent.css */
+.help-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  background-color: #f5f5f7;
+}
+body.dark .help-content {
+  background-color: #1d1d1d;
+}
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 16px;
+}
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #e5e5e7;
+  border-top-color: #007aff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+body.dark .spinner {
+  border-color: #404040;
+  border-top-color: #0a84ff;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.loading p {
+  color: #999;
+  font-size: 14px;
+}
+body.dark .loading p {
+  color: #888;
+}
+.content-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  max-width: 1200px;
+}
+.content-card {
+  background-color: white;
+  border-radius: 12px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid #e5e5e7;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+body.dark .content-card {
+  background-color: #2a2a2a;
+  border-color: #404040;
+}
+.content-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+body.dark .content-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+.card-icon {
+  font-size: 32px;
+  line-height: 1;
+}
+.card-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+  color: #333;
+}
+body.dark .card-title {
+  color: #f5f5f7;
+}
+.card-description {
+  font-size: 13px;
+  color: #666;
+  margin: 0;
+  flex: 1;
+  line-height: 1.4;
+}
+body.dark .card-description {
+  color: #aaa;
+}
+.card-date {
+  font-size: 12px;
+  color: #999;
+}
+body.dark .card-date {
+  color: #777;
+}
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  padding: 40px;
+}
+.empty-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+}
+.empty-state h2 {
+  font-size: 24px;
+  margin-bottom: 8px;
+  color: #333;
+}
+body.dark .empty-state h2 {
+  color: #f5f5f7;
+}
+.empty-state p {
+  color: #666;
+  font-size: 14px;
+}
+body.dark .empty-state p {
+  color: #aaa;
+}
+.article-view {
+  max-width: 800px;
+  margin: 0 auto;
+}
+.back-button {
+  background: none;
+  border: none;
+  color: #007aff;
+  font-size: 14px;
+  cursor: pointer;
+  margin-bottom: 24px;
+  padding: 8px 0;
+  font-family: inherit;
+  font-weight: 500;
+}
+body.dark .back-button {
+  color: #0a84ff;
+}
+.back-button:hover {
+  text-decoration: underline;
+}
+.article {
+  background-color: white;
+  border-radius: 12px;
+  padding: 40px;
+}
+body.dark .article {
+  background-color: #2a2a2a;
+}
+.article h1 {
+  font-size: 28px;
+  margin-top: 0;
+  margin-bottom: 16px;
+  color: #333;
+}
+body.dark .article h1 {
+  color: #f5f5f7;
+}
+.article-meta {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e5e7;
+  font-size: 13px;
+  color: #999;
+}
+body.dark .article-meta {
+  border-bottom-color: #404040;
+  color: #888;
+}
+.article-image {
+  width: 100%;
+  border-radius: 8px;
+  margin: 24px 0;
+  max-height: 400px;
+  object-fit: cover;
+}
+.article-body {
+  color: #333;
+  line-height: 1.6;
+  font-size: 15px;
+}
+body.dark .article-body {
+  color: #f5f5f7;
+}
+.article-body h2 {
+  font-size: 20px;
+  margin: 24px 0 12px 0;
+  color: #333;
+}
+body.dark .article-body h2 {
+  color: #f5f5f7;
+}
+.article-body p {
+  margin: 12px 0;
+}
+.article-body li {
+  margin: 8px 0;
+  margin-left: 20px;
+}
+.help-content::-webkit-scrollbar {
+  width: 8px;
+}
+.help-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+.help-content::-webkit-scrollbar-thumb {
+  background: #d0d0d0;
+  border-radius: 4px;
+}
+.help-content::-webkit-scrollbar-thumb:hover {
+  background: #b0b0b0;
+}
+body.dark .help-content::-webkit-scrollbar-thumb {
+  background: #505050;
+}
+body.dark .help-content::-webkit-scrollbar-thumb:hover {
+  background: #707070;
+}
+
+/* src/index.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+}
+body {
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Helvetica Neue",
+    sans-serif;
+  background-color: #f5f5f7;
+  color: #333;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+body.dark {
+  background-color: #1d1d1d;
+  color: #f5f5f7;
+}
+button {
+  font-family: inherit;
+}
+input {
+  font-family: inherit;
+}
