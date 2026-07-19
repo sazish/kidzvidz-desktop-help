@@ -1,0 +1,13 @@
+appId: com.kidzvidz.desktop-help
+productName: Kidzvidz Desktop Help
+directories:
+  output: dist
+files:
+  - main.js
+  - preload.js
+  - public
+  - assets/icon.png
+mac:
+  target:
+    - zip
+  icon: assets/icon.png
