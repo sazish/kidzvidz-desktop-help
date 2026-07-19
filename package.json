@@ -5,7 +5,7 @@
   "main": "main.js",
   "scripts": {
     "build": "node build.js",
-    "start": "npm run build && electron .",
+    "start": "electron .",
     "dev": "npm run build && electron .",
     "dist": "npm run build && electron-builder"
   },
@@ -16,15 +16,14 @@
   ],
   "author": "Kidzvidz",
   "license": "ISC",
-  "dependencies": {
-    "react": "^19.2.7",
-    "react-dom": "^19.2.7",
-    "sharp": "^0.35.3"
-  },
+  "dependencies": {},
   "devDependencies": {
     "electron": "^43.1.1",
     "electron-builder": "^26.15.3",
-    "esbuild": "^0.28.1"
+    "esbuild": "^0.28.1",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "sharp": "^0.35.3"
   },
   "build": {
     "appId": "com.kidzvidz.desktop-help",
@@ -33,8 +32,7 @@
       "main.js",
       "preload.js",
       "public/**/*",
-      "assets/**/*",
-      "node_modules/**/*"
+      "assets/**/*"
     ],
     "mac": {
       "target": [
